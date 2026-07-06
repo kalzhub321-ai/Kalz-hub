@@ -1,0 +1,276 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local plr = Players.LocalPlayer
+
+pcall(function()
+	local old = plr.PlayerGui:FindFirstChild("KALZ_HUB")
+	if old then
+		old:Destroy()
+	end
+end)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "KALZ_HUB"
+gui.ResetOnSpawn = false
+gui.Parent = plr.PlayerGui
+
+-- MAIN
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0,260,0,350)
+Main.Position = UDim2.new(0.5,-130,0.5,-175)
+Main.BackgroundColor3 = Color3.fromRGB(0,0,0)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Main.Parent = gui
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0,16)
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Thickness = 2.5
+MainStroke.Parent = Main
+
+-- TITLE
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1,0,0,40)
+Title.Position = UDim2.new(0,0,0,5)
+Title.BackgroundTransparency = 1
+Title.Text = "KALZ HUB"
+Title.Font = Enum.Font.GothamBlack
+Title.TextSize = 24
+Title.Parent = Main
+
+local TitleStroke = Instance.new("UIStroke")
+TitleStroke.Thickness = 1.5
+TitleStroke.Parent = Title
+
+-- DATA ANIMATION
+local animData = {
+	["NINJA"] = {Idle1 = "656117400", Idle2 = "656118341", Walk = "656121766", Run = "656118852", Fall = "656115606", Jump = "656117878", Climb = "656114359", Swim = "656119721", SwimIdle = "656121397"},
+	["ZOMBIE"] = {Idle1 = "616158929", Idle2 = "616160636", Walk = "616168032", Run = "616163682", Fall = "616157476", Jump = "616161997", Climb = "18537363391", Swim = "616165109", SwimIdle = "616166655"},
+	["PIRATE"] = {Idle1 = "750781874", Idle2 = "750782770", Walk = "750785693", Run = "750783738", Fall = "750780242", Jump = "750782230", Climb = "750779899", Swim = "750784579", SwimIdle = "750785176"},
+	["WEREWOLF"] = {Idle1 = "1083195517", Idle2 = "1083214717", Walk = "1083178339", Run = "1083216690", Fall = "1083189019", Jump = "1083218792", Climb = "1083182000", Swim = "1083222527", SwimIdle = "1083222527"},
+	["VAMPIRE"] = {Idle1 = "1083445855", Idle2 = "1083450166", Walk = "1083473930", Run = "1083462077", Fall = "1083443587", Jump = "1083455352", Climb = "1083439238", Swim = "1083464683", SwimIdle = "1083467779"},
+	["TOY"] = {Idle1 = "782841498", Idle2 = "782845736", Walk = "782843345", Run = "782842708", Fall = "782846423", Jump = "782847020", Climb = "782843869", Swim = "782844582", SwimIdle = "782845186"},
+	["CARTOONY"] = {Idle1 = "742637544", Idle2 = "742638445", Walk = "742640026", Run = "742638842", Fall = "742637151", Jump = "742637942", Climb = "742636889", Swim = "742639220", SwimIdle = "742639812"},
+	["SUPERHERO"] = {Idle1 = "616111295", Idle2 = "616113536", Walk = "616122287", Run = "616117076", Fall = "616108001", Jump = "616115533", Climb = "616104706", Swim = "616119360", SwimIdle = "616120861"},
+	["ELDER"] = {Idle1 = "845397899", Idle2 = "8454005", Walk = "845403856", Run = "845386501", Fall = "616005863", Jump = "845398858", Climb = "656114359", Swim = "845401742", SwimIdle = "845403127"},
+	["MAGE"] = {Idle1 = "707742142", Idle2 = "707855907", Walk = "707897309", Run = "707861613", Fall = "707829716", Jump = "707853694", Climb = "707826056", Swim = "707876443", SwimIdle = "707894699"},
+	["RTHRO"] = {Idle1 = "2510196951", Idle2 = "2510197257", Walk = "2510202577", Run = "2510198475", Fall = "656115606", Jump = "656117878", Climb = "2510192778", Swim = "2510199791", SwimIdle = "2510201162"},
+	["OLDSCHOOL"] = {Idle1 = "5319828216", Idle2 = "5319831086", Walk = "5319847204", Run = "5319844329", Fall = "5319839762", Jump = "5319841935", Climb = "5319816685", Swim = "5319850266", SwimIdle = "5319852613"},
+	["STYLISH"] = {Idle1 = "616136790", Idle2 = "616138447", Walk = "616146177", Run = "616140816", Fall = "616134815", Jump = "616139451", Climb = "616133594", Swim = "616143378", SwimIdle = "616144772"},
+	["LEVITATION"] = {Idle1 = "616006778", Idle2 = "616008087", Walk = "616013216", Run = "616010382", Fall = "616005863", Jump = "616008936", Climb = "616003713", Swim = "616011509", SwimIdle = "616012453"},
+	["KNIGHT"] = {Idle1 = "657595757", Idle2 = "657568135", Walk = "657552124", Run = "657564596", Fall = "657600338", Jump = "658409194", Climb = "658360781", Swim = "657560551", SwimIdle = "657557095"},
+	["BUBBLY"] = {Idle1 = "910004836", Idle2 = "910009958", Walk = "910034870", Run = "910025107", Fall = "910001910", Jump = "910016857", Climb = "909997997", Swim = "910028158", SwimIdle = "910030921"},
+	["BOLD"] = {Idle1 = "16738333868", Idle2 = "16738334710", Walk = "16738340646", Run = "16738337225", Fall = "16738333171", Jump = "16738336650", Climb = "16738332169", Swim = "16738339158", SwimIdle = "16738339817"},
+	["ASTRONAUT"] = {Idle1 = "891621366", Idle2 = "891633237", Walk = "891636393", Run = "891636393", Fall = "891617961", Jump = "891627522", Climb = "891609353", Swim = "891639666", SwimIdle = "891663592"},
+	["ADIDAS 1"] = {Idle1 = "18537376492", Idle2 = "18537371272", Walk = "18537392113", Run = "18537384940", Fall = "18537367238", Jump = "18537380791", Climb = "18537363391", Swim = "18537389531", SwimIdle = "18537387180"},
+	["ADIDAS 2"] = "LOADSTRING",
+	["FAKER 6"] = {Idle1 = "12521158637", Idle2 = "12521162526", Walk = "126997486407971", Run = "126997486407971", Fall = "12520972571", Jump = "12520880485", Climb = "12520982150", Swim = "12520993168", SwimIdle = "2510201162"}
+}
+
+local buttonNames = {
+	"NINJA", "ZOMBIE", "PIRATE", "WEREWOLF", "VAMPIRE", 
+	"TOY", "CARTOONY", "SUPERHERO", "ELDER", "MAGE", 
+	"RTHRO", "OLDSCHOOL", "STYLISH", "LEVITATION", "KNIGHT", 
+	"BUBBLY", "BOLD", "ASTRONAUT", "ADIDAS 1", "ADIDAS 2", "FAKER 6"
+}
+
+-- SCROLL
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Size = UDim2.new(1,-20,1,-80)
+Scroll.Position = UDim2.new(0,10,0,45)
+Scroll.BackgroundTransparency = 1
+Scroll.BorderSizePixel = 0
+Scroll.ScrollBarThickness = 3
+Scroll.CanvasSize = UDim2.new(0,0,0,#buttonNames * 45)
+Scroll.Parent = Main
+
+local states = {}
+local rainbowButtons = {}
+local buttonInstances = {}
+local currentActiveAnim = nil
+
+-- FUNCTION UNTUK MENGGANTI ANIMASI
+local function setAnim(animName, id)
+	if not plr.Character then return end
+	local animate = plr.Character:FindFirstChild("Animate")
+	if animate then
+		local folder = animate:FindFirstChild(animName)
+		if folder then
+			local animObject = folder:FindFirstChildOfClass("Animation")
+			if animObject then
+				animObject.AnimationId = "rbxassetid://" .. id
+			end
+		end
+	end
+end
+
+local function applyAnimations()
+	if not currentActiveAnim or animData[currentActiveAnim] == "LOADSTRING" then return end
+	local data = animData[currentActiveAnim]
+	if data then
+		setAnim("idle", data.Idle1) -- default ke idle 1 dulu
+		-- Untuk mengupdate tracks yang sedang berjalan di humanoid
+		local humanoid = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			for _, track in pairs(humanoid:GetPlayingAnimationTracks()) do
+				track:Stop()
+			end
+		end
+	end
+end
+
+-- Deteksi respawn player agar animasi tetap terpasang
+plr.CharacterAdded:Connect(function(char)
+	char:WaitForChild("Animate")
+	task.wait(0.5)
+	if currentActiveAnim and animData[currentActiveAnim] ~= "LOADSTRING" then
+		applyAnimations()
+	end
+end)
+
+-- LOOP UTAMA UNTUK FORCE INJECT ANIMASI KE SCRIPT PLAYER
+RunService.Heartbeat:Connect(function()
+	if currentActiveAnim and animData[currentActiveAnim] ~= "LOADSTRING" and plr.Character then
+		local animate = plr.Character:FindFirstChild("Animate")
+		if animate then
+			local data = animData[currentActiveAnim]
+			-- Inject IDs langsung ke value StringValue/Animation di dalam script Animate
+			pcall(function()
+				animate.idle.Animation1.AnimationId = "rbxassetid://"..data.Idle1
+				animate.idle.Animation2.AnimationId = "rbxassetid://"..data.Idle2
+				animate.walk.WalkAnim.AnimationId = "rbxassetid://"..data.Walk
+				animate.run.RunAnim.AnimationId = "rbxassetid://"..data.Run
+				animate.fall.FallAnim.AnimationId = "rbxassetid://"..data.Fall
+				animate.jump.JumpAnim.AnimationId = "rbxassetid://"..data.Jump
+				animate.climb.ClimbAnim.AnimationId = "rbxassetid://"..data.Climb
+				if animate:FindFirstChild("swim") then animate.swim.SwimAnim.AnimationId = "rbxassetid://"..data.Swim end
+				if animate:FindFirstChild("swimidle") then animate.swimidle.SwimIdleAnim.AnimationId = "rbxassetid://"..data.SwimIdle end
+			end)
+		end
+	end
+end)
+
+-- RESET SEMUA TOMBOL KE OFF
+local function resetAllButtonsExcept(exception)
+	for _, name in ipairs(buttonNames) do
+		if name ~= exception and states[name] then
+			states[name] = false
+			local btn = buttonInstances[name]
+			if btn then
+				btn.Text = name.." : OFF"
+				rainbowButtons[btn] = nil
+				btn.BackgroundColor3 = Color3.fromRGB(45,45,55)
+				btn:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(80,80,80)
+			end
+		end
+	end
+end
+
+-- GENERATE BUTTONS
+for i,v in ipairs(buttonNames) do
+	states[v] = false
+
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0.9,0,0,38)
+	btn.Position = UDim2.new(0.05,0,0,(i-1)*45)
+	btn.BackgroundColor3 = Color3.fromRGB(45,45,55)
+	btn.BorderSizePixel = 0
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 13
+	btn.TextColor3 = Color3.new(1,1,1)
+	btn.Text = v.." : OFF"
+	btn.Parent = Scroll
+
+	buttonInstances[v] = btn
+
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0,10)
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(80,80,80)
+	stroke.Parent = btn
+
+	btn.MouseButton1Click:Connect(function()
+		states[v] = not states[v]
+
+		if states[v] then
+			resetAllButtonsExcept(v)
+			btn.Text = v.." : ON"
+			rainbowButtons[btn] = stroke
+			currentActiveAnim = v
+			
+			-- Khusus ADIDAS 2 menjalankan Loadstring luar
+			if v == "ADIDAS 2" then
+				pcall(function()
+					loadstring(game:HttpGet("https://raw.githubusercontent.com/kolllooomcj-bit/MCJANIMATION/refs/heads/main/ADIDAS%20COMMUNITY%20MCJ"))()
+				end)
+			else
+				applyAnimations()
+			end
+		else
+			btn.Text = v.." : OFF"
+			rainbowButtons[btn] = nil
+			btn.BackgroundColor3 = Color3.fromRGB(45,45,55)
+			stroke.Color = Color3.fromRGB(80,80,80)
+			if currentActiveAnim == v then
+				currentActiveAnim = nil
+			end
+		end
+	end)
+end
+
+-- CREDIT
+local Credit = Instance.new("TextLabel")
+Credit.Size = UDim2.new(1,0,0,18)
+Credit.Position = UDim2.new(0,0,1,-22)
+Credit.BackgroundTransparency = 1
+Credit.Text = "BY REY"
+Credit.Font = Enum.Font.GothamBlack
+Credit.TextSize = 11
+Credit.TextColor3 = Color3.fromRGB(255,0,255)
+Credit.Parent = Main
+
+local CreditStroke = Instance.new("UIStroke")
+CreditStroke.Thickness = 1
+CreditStroke.Parent = Credit
+
+-- MINI SHOW/HIDE
+local Toggle = Instance.new("TextButton")
+Toggle.Size = UDim2.new(0,28,0,28)
+Toggle.Position = UDim2.new(0,10,0.5,-14)
+Toggle.BackgroundTransparency = 1
+Toggle.Text = "👑"
+Toggle.TextSize = 22
+Toggle.Font = Enum.Font.GothamBold
+Toggle.TextColor3 = Color3.new(1,1,1)
+Toggle.Active = true
+Toggle.Draggable = true
+Toggle.Parent = gui
+
+local visible = true
+
+Toggle.MouseButton1Click:Connect(function()
+	visible = not visible
+	Main.Visible = visible
+end)
+
+-- RGB EFFECT
+local hue = 0
+
+RunService.RenderStepped:Connect(function(dt)
+	hue = (hue + dt * 0.18) % 1
+
+	local rgb = Color3.fromHSV(hue,1,1)
+
+	MainStroke.Color = rgb
+	Title.TextColor3 = rgb
+	TitleStroke.Color = rgb
+	CreditStroke.Color = rgb
+
+	for btn,stroke in pairs(rainbowButtons) do
+		btn.BackgroundColor3 = rgb
+		stroke.Color = rgb
+	end
+end)
